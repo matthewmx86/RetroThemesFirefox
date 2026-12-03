@@ -1,0 +1,818 @@
+/* Windows Media Player XP-style theme for YouTube Music
+ * Place this in your Firefox profile/chrome/userContent.css
+ * Enable user stylesheets: about:config -> toolkit.legacyUserProfileCustomizations.stylesheets = true
+ */
+
+@-moz-document domain("music.youtube.com") {
+
+    /* ==========================================================================
+       1. Base Typography
+       ========================================================================== */
+    html,
+    body,
+    ytmusic-app,
+    ytmusic-app-layout {
+        font-family: Tahoma, "MS Sans Serif", "Segoe UI", sans-serif !important;
+        font-size: 11px !important;
+    }
+
+    * {
+        font-family: Tahoma, "MS Sans Serif", sans-serif !important;
+    }
+
+    /* ==========================================================================
+       2. Top Navbar & Logo
+       ========================================================================== */
+    #nav-bar-background {
+        max-height: 47px !important;
+    }
+
+    ytmusic-nav-bar {
+        background: linear-gradient(
+            to bottom,
+            #dde7f4 0%,
+            #d9e5f4 7%,
+            #d2dff0 18%,
+            #c7d7ec 29%,
+            #bacce6 43%,
+            #9ab6db 54%,
+            #82a6d4 57%,
+            #93b2db 64%,
+            #adc3e4 79%,
+            #bed1ea 89%,
+            #cad9ee 100%
+        ) !important;
+        max-height: 48px !important;
+        border-bottom: 2px solid #002a68 !important;
+        box-shadow: 0 1px #658bca, 0 -1px #658bca inset !important;
+    }
+
+    #nav-bar-divider {
+        display: none !important;
+    }
+
+    ytmusic-nav-bar .left-content.ytmusic-nav-bar {
+        padding-left: 8px !important;
+        max-height: 44px !important;
+    }
+
+    ytmusic-nav-bar .left-content.ytmusic-nav-bar yt-icon-button.ytmusic-nav-bar {
+        --yt-icon-button-icon-width: 24px !important;
+        --yt-icon-button-icon-height: 24px !important;
+        padding: 1px !important;
+    }
+
+    ytmusic-nav-bar #button[aria-label="Guide"] {
+        margin-left: -3px !important;
+        margin-right: 14px !important;
+        border-radius: 5px !important;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.5)) !important;
+        box-shadow: 1px 1px rgba(255, 255, 255, 0.6), 1px 1px rgba(255, 255, 255, 0.6) inset !important;
+        border: 1px solid #303030 !important;
+        color: #000 !important;
+    }
+
+    ytmusic-nav-bar #button[aria-label="Guide"][aria-pressed="true"] {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.5)) !important;
+        border: 1px solid #003c74 !important;
+        box-shadow: 1px 1px 3px #505050 inset, 1px 1px 2px #fff !important;
+        margin-left: -3px !important;
+        margin-right: -3px !important;
+    }
+
+    ytmusic-logo.ytmusic-nav-bar {
+        background: linear-gradient(to bottom, rgba(40, 82, 141, 0.7), rgba(40, 82, 141, 0.7) 45%, #193d70 46%, #193d70) !important;
+        border: 1px solid #303030 !important;
+        border-radius: 5px !important;
+        padding: 6px !important;
+        box-shadow: 1px 1px rgba(255, 255, 255, 0.6), 1px 1px rgba(255, 255, 255, 0.5) inset !important;
+        color: #000 !important;
+    }
+
+    .ytmusic-logo {
+        background-position: 100% 100% !important;
+        margin-top: 0px !important;
+    }
+
+    /* ==========================================================================
+       3. Search Bar
+       ========================================================================== */
+    ytmusic-search-box,
+    ytmusic-search-box[opened],
+    ytmusic-search-box[is-menu-open],
+    ytmusic-search-box:focus-within,
+    ytmusic-search-box .search-container,
+    ytmusic-search-box .search-box,
+    ytmusic-search-box #suggestion-list {
+        box-shadow: none !important;
+        border: none !important;
+        background: linear-gradient(
+            to bottom,
+            #ffffff 0%,
+            #f7faff 8%,
+            #f0f5fc 18%,
+            #e8eff9 30%,
+            #e1eaf6 45%,
+            #d9e3f4 55%,
+            #dde6f6 65%,
+            #e4ebf8 78%,
+            #eef3fb 90%,
+            #f5f8fd 100%
+        ) !important;
+    }
+
+    ytmusic-search-box input,
+    .search-box,
+    #search-input {
+        color: #000 !important;
+        font-family: Tahoma, sans-serif !important;
+        box-shadow: none !important;
+        max-height: 26px !important;
+    }
+
+    .search-container.ytmusic-search-box {
+        border: 1px solid #0068c9 !important;
+        border-radius: 0px !important;
+    }
+
+    ytmusic-search-box input.ytmusic-search-box,
+    ytmusic-search-box[opened] input.ytmusic-search-box,
+    ytmusic-search-box[is-menu-open] input.ytmusic-search-box {
+        box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5) inset !important;
+        border-left: 1px solid #909090 !important;
+        padding-left: 10px !important;
+        background-color: #fff !important;
+        border-top-left-radius: 0 !important;
+        border-bottom-left-radius: 0 !important;
+    }
+
+    /* ==========================================================================
+       4. Bottom Player Bar & Track Info LCD
+       ========================================================================== */
+    ytmusic-player-bar,
+    #player-bar-background,
+    ytmusic-miniplayer {
+        background: linear-gradient(180deg, #f3f8ff, #c6d7f2 50%, #a3c2ea 55%, #5d84b4) !important;
+        border-top: 1px solid #fff !important;
+        border-bottom: 1px solid #808080 !important;
+        box-shadow: inset 0 1px 0 #fff, 0 -1px 0 #808080 !important;
+        color: #000 !important;
+    }
+
+    ytmusic-player-bar * {
+        color: #000 !important;
+    }
+
+    .middle-controls {
+        display: flex !important;
+        justify-content: space-between !important;
+        margin: 10px 100px 6px 100px !important;
+        padding: 4px 2px 4px 8px !important;
+        border-radius: 3px !important;
+        background: linear-gradient(
+            to bottom,
+            #ffffff 0%,
+            #f7faff 8%,
+            #f0f5fc 18%,
+            #e8eff9 30%,
+            #e1eaf6 45%,
+            #d9e3f4 55%,
+            #dde6f6 65%,
+            #e4ebf8 78%,
+            #eef3fb 90%,
+            #f5f8fd 100%
+        ) !important;
+        border: 1px solid #fff !important;
+        box-shadow: -1px -1px #5384c1 inset, 1px 1px #5384c1 inset !important;
+    }
+
+    .middle-controls .thumbnail-image-wrapper.ytmusic-player-bar {
+        margin-left: 0px !important;
+        margin-right: 10px !important;
+    }
+
+    .middle-controls .content-info-wrapper.ytmusic-player-bar {
+        margin-left: 2px !important;
+        margin-right: auto !important;
+        text-align: left !important;
+    }
+
+    .middle-controls-buttons {
+        padding: 0px !important;
+    }
+
+    #button-shape-dislike,
+    #button-shape-like,
+    .ytmusic-player-bar ytmusic-menu-renderer.menu.style-scope.ytmusic-player-bar {
+        margin-right: 0px !important;
+    }
+
+    ytmusic-player-bar .title,
+    ytmusic-player-bar .subtitle,
+    ytmusic-player-bar .byline,
+    .content-info-wrapper {
+        color: #000 !important;
+        font-size: 14px !important;
+        text-shadow: none !important;
+        font-weight: bold !important;
+    }
+
+    .time-info.ytmusic-player-bar {
+        margin-left: 30px !important;
+        margin-top: 3px !important;
+        text-shadow: 1px 1px #fff, -1px -1px #a0a0a0 !important;
+        font-weight: bold !important;
+        color: #1b3b66 !important;
+        font-size: 12pt !important;
+    }
+
+    .volume-slider.ytmusic-player-bar {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    /* ==========================================================================
+       5. Seek / Progress Bar
+       ========================================================================== */
+    tp-yt-paper-slider,
+    .slider,
+    ytmusic-player-bar #progress-bar {
+        --paper-slider-knob-color: #003c74 !important;
+        --paper-slider-active-color: green !important;
+        --paper-slider-secondary-color: rgba(0, 128, 0, 0.35) !important;
+    }
+
+    tp-yt-paper-slider .slider-knob-inner {
+        background: linear-gradient(180deg, #fff, #d4d0c8) !important;
+        border: 1px solid #003c74 !important;
+        box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    .slider-knob-inner.tp-yt-paper-slider {
+        height: 20px !important;
+        min-height: 20px !important;
+        min-width: 20px !important;
+        width: 20px !important;
+        margin-top: 6px !important;
+    }
+
+    #progressContainer.tp-yt-paper-progress {
+        background: linear-gradient(180deg, #fff, #d4d0c8) !important;
+        min-height: 5px !important;
+        height: 5px !important;
+    }
+
+    .indeterminate.tp-yt-paper-progress::after,
+    #primaryProgress.tp-yt-paper-progress,
+    #secondaryProgress.tp-yt-paper-progress {
+        margin-top: -1px !important;
+        min-height: 5px !important;
+        height: 5px !important;
+    }
+
+    /* ==========================================================================
+       6. Playback & Control Buttons (Raised & Pressed 3D States)
+       ========================================================================== */
+    .next-button,
+    .previous-button {
+        height: 36px !important;
+        width: 36px !important;
+    }
+
+    .spinner-container {
+        height: 50px !important;
+        width: 50px !important;
+        margin-left: 8px !important;
+        margin-right: 3px !important;
+        margin-top: 8px !important;
+    }
+
+    #button-shape-like,
+    #button-shape-dislike > button:nth-child(1),
+    ytmusic-menu-renderer.menu:nth-child(2) > yt-button-shape:nth-child(2) {
+        border: 1px solid transparent !important;
+    }
+
+    .toggle-player-page-button {
+        margin-right: 10px !important;
+    }
+
+    #left-controls .yt-icon-button {
+        margin-top: 4px !important;
+    }
+
+    /* Raised button state */
+    .toggle-player-page-button,
+    .next-button > button:nth-child(1),
+    .previous-button > button:nth-child(1),
+    .yt-icon-button[aria-label="Play"] {
+        background: linear-gradient(
+            to bottom,
+            #ffffff 0%,
+            #f7faff 8%,
+            #f0f5fc 18%,
+            #e8eff9 30%,
+            #e1eaf6 45%,
+            #d9e3f4 55%,
+            #dde6f6 65%,
+            #e4ebf8 78%,
+            #eef3fb 90%,
+            #f5f8fd 100%
+        ) !important;
+        border-radius: 100% !important;
+        box-shadow: 1px 1px 3px #fff inset, 1px 1px 2px #505050 !important;
+        border: 1px solid #202020 !important;
+    }
+
+    /* Pressed / active toggle state */
+    .spinner-container,
+    .toggle-player-page-button[label="Close player page"],
+    .toggle-player-page-button[label="Close player page"]:hover,
+    .toggle-player-page-button[label="Close player page"]:active:hover,
+    .yt-icon-button[aria-label="Pause"],
+    .yt-icon-button[aria-label="Pause"]:hover,
+    .yt-icon-button[aria-label="Pause"]:active:hover {
+        background: linear-gradient(180deg, #fff, #d9d9d9) !important;
+        border: 1px solid #003c74 !important;
+        box-shadow: 1px 1px 3px #505050 inset, 1px 1px 2px #fff !important;
+        border-radius: 100% !important;
+        color: #000 !important;
+    }
+
+    /* ==========================================================================
+       7. Left Sidebar / Guide
+       ========================================================================== */
+    ytmusic-guide-renderer,
+    #guide-wrapper,
+    #mini-guide,
+    tp-yt-app-drawer #contentContainer {
+        background: linear-gradient(140deg, #2e64ad 0%, #6194dd 100%) !important;
+        border-right: 1px solid #365a8e !important;
+        box-shadow: 1px 0 0 rgba(255, 255, 255, 0.1) !important;
+    }
+
+    /* White text and icons across all sidebar entries */
+    ytmusic-guide-renderer *,
+    #mini-guide * {
+        color: #ffffff !important;
+        fill: #ffffff !important;
+    }
+
+    /* Hover & selected states with XP white highlight glow */
+    ytmusic-guide-entry-renderer #endpoint:hover,
+    ytmusic-guide-entry-renderer[active] #endpoint,
+    ytmusic-guide-entry-renderer[is-primary] #endpoint:hover {
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.35) 0%,
+            rgba(255, 255, 255, 0.15) 100%
+        ) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 4px !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    }
+
+    /* Bold active page label */
+    ytmusic-guide-entry-renderer[active] .title {
+        font-weight: bold !important;
+        text-shadow: 1px 1px 1px rgba(0, 30, 90, 0.6) !important;
+    }
+
+    /* "+ New playlist" button styled like an XP Luna pill button */
+    ytmusic-guide-renderer yt-button-renderer button,
+    ytmusic-guide-renderer #buttons yt-button-shape button {
+        margin-top: 3px !important;
+        background: linear-gradient(180deg, #ffffff 0%, #d0d0d0 100%) !important;
+        border: 1px solid #003c74 !important;
+        border-radius: 12px !important;
+        box-shadow: inset 0 1px 0 #ffffff, 1px 1px 2px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    ytmusic-guide-renderer yt-button-renderer button *,
+    ytmusic-guide-renderer #buttons yt-button-shape button * {
+        color: #003c74 !important;
+        fill: #003c74 !important;
+        font-weight: bold !important;
+    }
+
+    ytmusic-guide-renderer yt-button-renderer button:hover,
+    ytmusic-guide-renderer #buttons yt-button-shape button:hover {
+        background: linear-gradient(180deg, #ffffff 0%, #eef4ff 100%) !important;
+        box-shadow: inset 0 0 0 1px #f8b330, 1px 1px 2px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    /* ==========================================================================
+       8. Popup Menus, Dropdowns & Search Autocomplete
+       ========================================================================== */
+
+    /* --- 8A. Three-Dot / Context Menus --- */
+    tp-yt-iron-dropdown .ytmusic-popup-container {
+        border: 1px solid #000 !important;
+        box-shadow: 1px 1px 3px #202020 !important;
+    }
+
+    tp-yt-paper-listbox.ytmusic-menu-popup-renderer {
+        background: linear-gradient(
+            90deg,
+            #ece9d8 0px,
+            #d8d2bd 41px,
+            #aca899 41px,
+            #aca899 42px,
+            #ffffff 42px,
+            #ffffff 100%
+        ) !important;
+        opacity: 0.92 !important;
+        padding: 2px 0 !important;
+    }
+
+    ytmusic-menu-navigation-item-renderer,
+    ytmusic-toggle-menu-service-item-renderer,
+    ytmusic-menu-service-item-renderer,
+    ytmusic-menu-service-item-download-renderer,
+    ytmusic-menu-navigation-item-renderer a.ytmusic-menu-navigation-item-renderer,
+    ytmusic-toggle-menu-service-item-renderer tp-yt-paper-item,
+    ytmusic-menu-service-item-renderer tp-yt-paper-item,
+    ytmusic-menu-service-item-download-renderer tp-yt-paper-item {
+        min-height: 26px !important;
+        height: 26px !important;
+        padding-bottom: 1px !important;
+    }
+
+    ytmusic-menu-navigation-item-renderer .text,
+    ytmusic-menu-navigation-item-renderer .icon,
+    ytmusic-toggle-menu-service-item-renderer .text,
+    ytmusic-toggle-menu-service-item-renderer .icon,
+    ytmusic-menu-service-item-renderer .text,
+    ytmusic-menu-service-item-renderer .icon,
+    ytmusic-menu-service-item-download-renderer .primary-entry-icon,
+    ytmusic-menu-service-item-download-renderer .secondary-entry-icon,
+    ytmusic-menu-service-item-download-renderer yt-formatted-string {
+        color: #000 !important;
+    }
+
+    ytmusic-menu-navigation-item-renderer:hover,
+    ytmusic-toggle-menu-service-item-renderer:hover,
+    ytmusic-menu-service-item-renderer:hover,
+    ytmusic-menu-service-item-download-renderer:hover {
+        background-color: #0074e8 !important;
+    }
+
+    ytmusic-menu-navigation-item-renderer:hover .text,
+    ytmusic-menu-navigation-item-renderer:hover .icon,
+    ytmusic-toggle-menu-service-item-renderer:hover .text,
+    ytmusic-toggle-menu-service-item-renderer:hover .icon,
+    ytmusic-menu-service-item-renderer:hover .text,
+    ytmusic-menu-service-item-renderer:hover .icon,
+    ytmusic-menu-service-item-download-renderer:hover .primary-entry-icon,
+    ytmusic-menu-service-item-download-renderer:hover .secondary-entry-icon,
+    ytmusic-menu-service-item-download-renderer:hover yt-formatted-string {
+        color: #fff !important;
+    }
+
+    /* --- 8B. Search Autocomplete Suggestions --- */
+    ytmusic-search-box #suggestion-list.ytmusic-search-box {
+        background-color: #ffffff !important;
+        border: 1px solid #0068c9 !important;
+        border-top: none !important;
+        border-radius: 0px !important;
+        opacity: 0.96 !important;
+        margin-top: -11px !important;
+        margin-right: 2px !important;
+        margin-left: 52px !important;
+        width: calc(100% - 54px) !important;
+    }
+
+    ytmusic-search-suggestions-section {
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    ytmusic-search-suggestions-section #suggestions.ytmusic-search-suggestions-section {
+        padding: 2px 0 !important;
+    }
+
+    ytmusic-search-suggestion {
+        min-height: 26px !important;
+        height: 26px !important;
+        padding-bottom: 1px !important;
+    }
+
+    /* Rich content search results (Songs, Albums, Artists, Podcasts) */
+    ytmusic-search-box #suggestion-list ytmusic-responsive-list-item-renderer,
+    ytmusic-search-box #suggestion-list ytmusic-responsive-list-item-renderer *,
+    ytmusic-search-box #suggestion-list .title,
+    ytmusic-search-box #suggestion-list .subtitle,
+    ytmusic-search-box #suggestion-list yt-formatted-string {
+        color: #000 !important;
+        fill: #000 !important;
+    }
+
+    ytmusic-search-box #suggestion-list ytmusic-responsive-list-item-renderer:hover,
+    ytmusic-search-box #suggestion-list ytmusic-responsive-list-item-renderer[selected],
+    ytmusic-search-box #suggestion-list ytmusic-responsive-list-item-renderer[aria-selected="true"] {
+        background-color: #0074e8 !important;
+    }
+
+    ytmusic-search-box #suggestion-list ytmusic-responsive-list-item-renderer:hover *,
+    ytmusic-search-box #suggestion-list ytmusic-responsive-list-item-renderer[selected] *,
+    ytmusic-search-box #suggestion-list ytmusic-responsive-list-item-renderer[aria-selected="true"] * {
+        color: #fff !important;
+        fill: #fff !important;
+    }
+
+    /* Standard text suggestions */
+    ytmusic-search-suggestion,
+    ytmusic-search-suggestion .suggestion.ytmusic-search-suggestion,
+    ytmusic-search-suggestion yt-formatted-string,
+    ytmusic-search-suggestion .history-icon.ytmusic-search-suggestion,
+    ytmusic-search-suggestion .search-icon.ytmusic-search-suggestion,
+    ytmusic-search-suggestion #remove-button {
+        color: #000 !important;
+        background-color: transparent !important;
+    }
+
+    ytmusic-search-suggestion:hover,
+    ytmusic-search-suggestion[selected],
+    ytmusic-search-suggestion[aria-selected="true"] {
+        background-color: #0074e8 !important;
+    }
+
+    ytmusic-search-suggestion:hover .suggestion.ytmusic-search-suggestion,
+    ytmusic-search-suggestion:hover yt-formatted-string,
+    ytmusic-search-suggestion:hover .history-icon.ytmusic-search-suggestion,
+    ytmusic-search-suggestion:hover .search-icon.ytmusic-search-suggestion,
+    ytmusic-search-suggestion:hover #remove-button,
+    ytmusic-search-suggestion[selected] .suggestion.ytmusic-search-suggestion,
+    ytmusic-search-suggestion[selected] yt-formatted-string,
+    ytmusic-search-suggestion[selected] .history-icon.ytmusic-search-suggestion,
+    ytmusic-search-suggestion[selected] .search-icon.ytmusic-search-suggestion,
+    ytmusic-search-suggestion[selected] #remove-button {
+        color: #fff !important;
+    }
+
+    /* ==========================================================================
+       9. Hide Root Window Scrollbar
+       ========================================================================== */
+    :root {
+        scrollbar-width: none;
+    }
+
+    /* ==========================================================================
+       10. Dark Blue Main Browse & Player Background (#0f3468)
+       ========================================================================== */
+    html,
+    body,
+    ytmusic-app,
+    ytmusic-app-layout,
+    #browse-page,
+    ytmusic-browse-response,
+    ytmusic-player-page {
+        background-image: none !important;
+        filter: none !important;
+        background: none !important;
+        background-color: #0f3468 !important;
+    }
+
+    ytmusic-app-layout #background,
+    ytmusic-section-list-renderer,
+    .ytmusic-browse-response {
+        background-image: none !important;
+        background: none !important;
+        background-color: transparent !important;
+        filter: none !important;
+    }
+
+    .gradient-container {
+        background: linear-gradient(to top, #0f3468 0.43%, rgba(15, 52, 104, 0) 100%) !important;
+    }
+
+    .background-gradient {
+        background: linear-gradient(to top, #0f3468 50%, rgba(15, 52, 104, 0.2) 100%) !important;
+        -webkit-backdrop-filter: blur(50px);
+        backdrop-filter: blur(50px);
+    }
+
+    /* ==========================================================================
+       11. Square Album Art & Soft Drop Shadow
+       ========================================================================== */
+    ytmusic-thumbnail-renderer,
+    ytmusic-thumbnail-renderer #thumbnail,
+    ytmusic-thumbnail-renderer img,
+    ytmusic-two-row-item-renderer .image-wrapper,
+    ytmusic-responsive-list-item-renderer .thumbnail-overlay,
+    ytmusic-player-bar .thumbnail-image-wrapper,
+    ytmusic-player-bar img#img,
+    ytmusic-player-queue-item .thumbnail-wrapper {
+        border-radius: 0px !important;
+    }
+
+    ytmusic-two-row-item-renderer ytmusic-thumbnail-renderer,
+    ytmusic-responsive-list-item-renderer ytmusic-thumbnail-renderer,
+    ytmusic-player-bar .thumbnail-image-wrapper {
+        box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.55), 1px 1px #002a68 inset, -1px -1px #002a68 inset !important;
+    }
+
+    /* ==========================================================================
+       12. Mood & Genre Filter Chips (XP Luna Buttons)
+       ========================================================================== */
+    ytmusic-chip-cloud-chip-renderer a.ytmusic-chip-cloud-chip-renderer,
+    ytmusic-chip-cloud-chip-renderer .chip-link {
+        background: linear-gradient(180deg, #ffffff 0%, #d0d0d0 100%) !important;
+        border: 1px solid #003c74 !important;
+        border-radius: 5px !important;
+        box-shadow: inset 0 1px 0 #ffffff, 1px 1px 2px rgba(0, 0, 0, 0.3) !important;
+        padding: 0 12px !important;
+        height: 32px !important;
+    }
+
+    ytmusic-chip-cloud-chip-renderer a.ytmusic-chip-cloud-chip-renderer *,
+    ytmusic-chip-cloud-chip-renderer .chip-link *,
+    ytmusic-chip-cloud-chip-renderer yt-formatted-string {
+        color: #003c74 !important;
+        fill: #003c74 !important;
+        font-weight: bold !important;
+        text-shadow: none !important;
+    }
+
+    ytmusic-chip-cloud-chip-renderer a.ytmusic-chip-cloud-chip-renderer:hover,
+    ytmusic-chip-cloud-chip-renderer .chip-link:hover {
+        background: linear-gradient(180deg, #ffffff 0%, #eef4ff 100%) !important;
+        box-shadow: inset 0 0 0 1px #f8b330, 1px 1px 2px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    ytmusic-chip-cloud-chip-renderer[is-selected] a.ytmusic-chip-cloud-chip-renderer,
+    ytmusic-chip-cloud-chip-renderer[is-selected] .chip-link {
+        background: linear-gradient(180deg, #d9d9d9 0%, #ffffff 100%) !important;
+        border: 1px solid #003c74 !important;
+        box-shadow: inset 1px 1px 3px #505050, 1px 1px 1px rgba(255, 255, 255, 0.5) !important;
+    }
+
+    /* ==========================================================================
+       13. Moods & Genres Tiles + Explore Category Cards (XP Luna Style)
+       ========================================================================== */
+    ytmusic-navigation-button-renderer button.ytmusic-navigation-button-renderer,
+    ytmusic-category-tile-renderer a.ytmusic-category-tile-renderer,
+    ytmusic-category-tile-renderer .container.ytmusic-category-tile-renderer {
+        background: linear-gradient(180deg, #ffffff 0%, #d0d0d0 100%) !important;
+        border: 1px solid #003c74 !important;
+        border-radius: 5px !important;
+        box-shadow: inset 0 1px 0 #ffffff, 1px 1px 2px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    ytmusic-navigation-button-renderer button.ytmusic-navigation-button-renderer *,
+    ytmusic-category-tile-renderer a.ytmusic-category-tile-renderer *,
+    ytmusic-category-tile-renderer .container.ytmusic-category-tile-renderer *,
+    ytmusic-category-tile-renderer yt-icon {
+        color: #003c74 !important;
+        fill: #003c74 !important;
+        font-weight: bold !important;
+        text-shadow: none !important;
+    }
+
+    ytmusic-navigation-button-renderer button.ytmusic-navigation-button-renderer:hover,
+    ytmusic-category-tile-renderer a.ytmusic-category-tile-renderer:hover,
+    ytmusic-category-tile-renderer .container.ytmusic-category-tile-renderer:hover {
+        background: linear-gradient(180deg, #ffffff 0%, #eef4ff 100%) !important;
+        box-shadow: inset 0 0 0 1px #f8b330, 1px 1px 2px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    ytmusic-navigation-button-renderer button.ytmusic-navigation-button-renderer:active,
+    ytmusic-category-tile-renderer a.ytmusic-category-tile-renderer:active,
+    ytmusic-category-tile-renderer .container.ytmusic-category-tile-renderer:active {
+        background: linear-gradient(180deg, #d9d9d9 0%, #ffffff 100%) !important;
+        box-shadow: inset 1px 1px 3px #505050, 1px 1px 1px rgba(255, 255, 255, 0.5) !important;
+    }
+
+    /* ==========================================================================
+       14. Player Page Controls, Tabs & Layout Spacing
+       ========================================================================== */
+
+    /* --- 14A. Song / Video Switcher --- */
+    ytmusic-av-toggle,
+    ytmusic-av-toggle .av-toggle {
+        background: transparent !important;
+        border: none !important;
+        gap: 4px !important;
+    }
+
+    ytmusic-av-toggle button,
+    ytmusic-av-toggle .song-button,
+    ytmusic-av-toggle .video-button {
+        background: linear-gradient(180deg, #ffffff 0%, #d0d0d0 100%) !important;
+        border: 1px solid #003c74 !important;
+        border-radius: 5px !important;
+        box-shadow: inset 0 1px 0 #ffffff, 1px 1px 2px rgba(0, 0, 0, 0.3) !important;
+        color: #003c74 !important;
+        font-weight: bold !important;
+        padding: 4px 12px !important;
+        opacity: 1 !important;
+    }
+
+    ytmusic-av-toggle button:hover,
+    ytmusic-av-toggle .song-button:hover,
+    ytmusic-av-toggle .video-button:hover {
+        background: linear-gradient(180deg, #ffffff 0%, #eef4ff 100%) !important;
+        box-shadow: inset 0 0 0 1px #f8b330, 1px 1px 2px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    ytmusic-av-toggle button[aria-pressed="true"],
+    ytmusic-av-toggle .song-button[aria-pressed="true"],
+    ytmusic-av-toggle .video-button[aria-pressed="true"],
+    ytmusic-av-toggle [selected] {
+        background: linear-gradient(180deg, #d9d9d9 0%, #ffffff 100%) !important;
+        border: 1px solid #003c74 !important;
+        box-shadow: inset 1px 1px 3px #505050, 1px 1px 1px rgba(255, 255, 255, 0.5) !important;
+        color: #003c74 !important;
+    }
+
+    /* --- 14B. UP NEXT / LYRICS / COMMENTS / RELATED Tabs --- */
+    ytmusic-player-page tp-yt-paper-tabs #selectionBar {
+        display: none !important;
+    }
+
+    ytmusic-player-page tp-yt-paper-tab {
+        background: linear-gradient(180deg, #ffffff 0%, #d0d0d0 100%) !important;
+        border: 1px solid #003c74 !important;
+        border-radius: 5px 5px 0 0 !important;
+        box-shadow: inset 0 1px 0 #ffffff !important;
+        margin: 0 2px !important;
+        height: 28px !important;
+        opacity: 1 !important;
+    }
+
+    ytmusic-player-page tp-yt-paper-tab .tab-content {
+        color: #003c74 !important;
+        font-weight: bold !important;
+    }
+
+    ytmusic-player-page tp-yt-paper-tab:hover {
+        background: linear-gradient(180deg, #ffffff 0%, #eef4ff 100%) !important;
+        box-shadow: inset 0 0 0 1px #f8b330 !important;
+    }
+
+    ytmusic-player-page tp-yt-paper-tab.iron-selected,
+    ytmusic-player-page tp-yt-paper-tab[aria-selected="true"] {
+        background: linear-gradient(180deg, #d9d9d9 0%, #ffffff 100%) !important;
+        box-shadow: inset 1px 1px 3px #505050 !important;
+    }
+
+    /* --- 14C. Autoplay Toggle Switch --- */
+    ytmusic-player-page tp-yt-paper-toggle-button .toggle-bar {
+        background-color: #d0d0d0 !important;
+        border: 1px solid #003c74 !important;
+        opacity: 1 !important;
+    }
+
+    ytmusic-player-page tp-yt-paper-toggle-button[checked] .toggle-bar {
+        background-color: #316ac5 !important;
+    }
+
+    ytmusic-player-page tp-yt-paper-toggle-button .toggle-button {
+        background: linear-gradient(180deg, #ffffff 0%, #d0d0d0 100%) !important;
+        border: 1px solid #003c74 !important;
+        box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    /* --- 14D. Player & Detail Page Spacing + Secondary Header Tabs --- */
+    #player-page {
+        padding-left: 8px !important;
+    }
+
+    .side-panel.ytmusic-player-page {
+        border-left: 1px solid #96b2dc !important;
+        box-shadow: 0 1px #415e87 inset !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        padding-top: 10px !important;
+        margin-top: -15px !important;
+        margin-right: -12px !important;
+        margin-left: 20px !important;
+        background: linear-gradient(140deg, #366ab3, #0f3468) !important;
+    }
+
+    ytmusic-player-page {
+        --ytmusic-player-page-vertical-padding: 0px !important;
+        --ytmusic-player-page-horizontal-padding: 16px !important;
+        --ytmusic-player-page-content-gap: 54px !important;
+        --ytmusic-player-page-side-panel-width: 36% !important;
+    }
+
+    ytmusic-two-column-browse-results-renderer[is-album-detail-page],
+    ytmusic-two-column-browse-results-renderer[is-playlist-detail-page],
+    ytmusic-two-column-browse-results-renderer[page-type="MUSIC_PAGE_TYPE_PODCAST_SHOW_DETAIL_PAGE"] {
+        --primary-top-margin: 24px !important;
+        --minimum-page-side-margin: 16px !important;
+    }
+
+    ytmusic-tabs.style-scope {
+        top: 47px !important;
+        margin-top: -36px !important;
+        background: linear-gradient(#386db6da, #5b8fd7bb) !important;
+        border-bottom: 1px solid #afd0ff !important;
+        backdrop-filter: blur(25px) !important;
+        font-weight: bold !important;
+    }
+
+}

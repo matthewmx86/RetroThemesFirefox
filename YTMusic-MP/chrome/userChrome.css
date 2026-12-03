@@ -1,0 +1,37 @@
+@namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+
+/* Hide tabs, navbar, bookmarks toolbar */
+#TabsToolbar,
+#navigator-toolbox,
+#menubar,
+#PersonalToolbar {
+  visibility: collapse !important;
+}
+
+/* Kill residual borders / separators / Nova gaps */
+:root {
+  border-top: none !important;
+  --chrome-window-gap: 0px !important;
+  --chrome-content-separator-color: transparent !important;
+}
+
+#navigator-toolbox,
+#navigator-toolbox::after {
+  border: none !important;
+  box-shadow: none !important;
+  content: none !important;
+}
+
+browser,
+#browser {
+  visibility: visible !important;
+  margin-top: -1px !important;
+}
+
+#statuspanel {
+  display: none !important;
+}
+
+#contentAreaContextMenu {
+  display: none !important;
+}
