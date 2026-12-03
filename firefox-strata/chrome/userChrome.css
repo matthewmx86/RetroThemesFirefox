@@ -1,0 +1,461 @@
+@import url("statusbar.css");
+
+/* ============================================= */
+/* Firefox userChrome.css - Clean White URL Bar */
+/* ============================================= */
+
+
+:root {
+  --urlbar-height: 24px !important;
+  --urlbar-toolbar-height: 26px !important;
+  --urlbar-container-height: 24px !important;
+  --urlbar-padding-block: 1px !important;
+  --tab-min-height: 15px !important;     /* Compact height - increase if too tight */
+  --tab-min-width: 80px !important;      /* Minimum tab width */
+}
+
+/* ============================================= */
+/* XP tolbar gradient */
+/* ============================================= */
+#toolbar-menubar,
+#titlebar,
+#nav-bar,
+#PersonalToolbar {
+  background: linear-gradient(to right, #F1EFE2, #edead4ff) !important;
+  background-image: linear-gradient(to right, #F1EFE2, #edead4ff) !important;
+}
+
+#main-menubar {
+  font-size: unset !important;
+}
+
+/* Remove rounded corners globally */
+* {
+  border-radius: 0px !important;
+  --tab-border-radius: 0px !important;
+  --toolbarbutton-border-radius: 0px !important;
+  --arrowpanel-border-radius: 0px !important;
+  --urlbar-border-radius: 0px !important;
+}
+
+
+/* Specific fixes */
+.tab-background, #urlbar, #urlbar-background, #searchbar, .searchbar-textbox,
+menupopup, popup {
+  border-radius: 0px !important;
+}
+
+
+/* ============================================= */
+/* Hide application menu */
+/* ============================================= */
+
+#PanelUI-menu-button {
+  visibility: collapse !important;
+}
+
+/* ============================================= */
+/* URL Bar - Persistent White Input Style */
+/* ============================================= */
+
+/* Tighten the containers that add the extra vertical padding */
+#urlbar-container,
+#urlbar-input-container,
+.urlbar-input-container {
+  padding-block: 0 !important;
+
+}
+
+#urlbar-background {
+background-color: #ffffff !important;
+}
+
+
+#urlbar .urlbar-input-container {
+  background-color: #ffffff !important;
+  border: 1px solid #c0c0c0 !important;
+  border-right: 19px solid !important;
+  border-image-source: url("images/urlbar_border.png") !important;
+  border-image-slice: 1 19 1 1 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+#searchbar-new .urlbar-input-container {
+  background-color: #ffffff !important;
+  border: 1px solid #c0c0c0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  margin-right: -2px !important;
+  margin-left: -2px !important;
+}
+
+/* 
+#urlbar:not([focused]) #urlbar-background,
+#urlbar-background, .urlbar-background,
+#urlbar[breakout] #urlbar-background {
+
+}*/
+
+/* Focused state */
+#urlbar[focused] #urlbar-background,
+#urlbar:focus-within #urlbar-background {
+background-color: #ffffff !important;
+border: 1px solid #4169E1 !important;
+box-shadow: none !important;
+}
+
+#urlbar[open] .urlbar-background,
+#searchbar-new[open] .urlbar-background {
+  top: 0px !important;
+  left: 0px !important;
+  right: 0px !important;
+  box-shadow: none !important;
+}
+
+.urlbarView {
+  margin-inline: 6px !important;
+  width: calc(100% - 12px) !important;
+}
+
+#urlbar[open] .urlbar-input-container {
+  background-color: #fff !important;
+  outline: none !important;
+  border: 1px solid #c0c0c0 !important;
+  border-right: 19px solid !important;
+  border-image-source: url("images/urlbar_border_active.png") !important;
+  border-image-slice: 1 19 1 1 !important;
+}
+
+#searchbar-new .urlbar-input-container {
+  margin-top: -2px !important;
+  margin-bottom: -2px !important;
+}
+
+#main-button {
+margin-top: -6px !important;
+  margin-left: -3px !important;
+  min-height: 28px !important;
+  padding-right: 0px !important;
+  border-right: 1px solid #e0e0e0 !important;
+}
+
+#main-button .button-background {
+  background-color: transparent !important;
+  background-image: linear-gradient(to bottom, #fffbf7, #efebe5) !important;
+}
+
+html#main-window body toolbox#navigator-toolbox toolbar#nav-bar.browser-toolbar hbox#nav-bar-customization-target.customization-target toolbaritem#search-container.chromeclass-toolbar-additional.urlbar-container moz-searchbar#searchbar-new.urlbar div.urlbar-input-container moz-button.searchmode-switcher.chromeclass-toolbar-additional span.searchmode-switcher-content {
+  margin-left: -3px !important;
+}
+
+html#main-window body toolbox#navigator-toolbox toolbar#nav-bar.browser-toolbar hbox#nav-bar-customization-target.customization-target toolbaritem#urlbar-container.urlbar-container moz-urlbar#urlbar.urlbar div.urlbar-input-container moz-button.searchmode-switcher.chromeclass-toolbar-additional {
+  visibility: collapse !important;
+}
+
+/* Toolbar blending */
+/*
+#nav-bar,
+#urlbar,
+#urlbar-input-container,
+#searchbar,
+#TabsToolbar,
+toolbar#nav-bar,
+#titlebar,
+#PersonalToolbar,
+.browser-titlebar,
+.titlebar-color {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+*/
+
+#nav-bar {
+  padding: 2px 4px !important;
+  border-top: 1px solid #c0c0c0 !important;
+  border-bottom: 1px solid #c0c0c0 !important;
+  box-shadow: 0px 1px #f5f5f5, 0px 1px #f5f5f5 inset !important;
+}
+
+#nav-bar toolbarbutton,
+#urlbar:not(:focus-within) {
+background-color: transparent !important;
+}
+
+#PersonalToolbar {
+  border-bottom: 1px solid #c0c0c0 !important;
+  box-shadow: 0px 1px #f5f5f5 inset !important;
+  /*box-shadow: 0px -1px #d8d6c5 inset, 0px -2px #e4e1d1 inset, 0px -3px #e6e3d3 inset !important;*/
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
+}
+
+/* ============================================= */
+/* Dark Sidebar (Bookmarks, History, etc.)      */
+/* ============================================= */
+
+#sidebar-box,
+#sidebar,
+#sidebar-main,
+.sidebar-panel,
+#bookmarks-view,
+#history-panel,
+#sidebar-splitter {
+background-color: #303030 !important;   /* Really dark grey - adjust as needed */
+color: #e0e0e0 !important;
+/*background: linear-gradient(to right, #929292, #303030);*/
+border-left: 1px solid #b0b0b0 !important;
+border-top: 1px solid #e0e0e0 !important;
+padding: 1px !important;
+box-shadow: none !important;
+
+}
+
+/* Header area (if visible) */
+#sidebar-header {
+background-color: #e0e0e0 !important;
+color: #000 !important;
+}
+
+/* Tree / list items inside sidebar */
+#bookmarks-view treechildren,
+#historyTree treechildren,
+.sidebar-placesTree,
+#placesTree {
+background-color: #1e1e1e !important;
+color: #e0e0e0 !important;
+}
+
+/* Selected / hovered items */
+treechildren::-moz-tree-row(selected),
+#bookmarks-view .selected,
+.sidebar-placesTree .selected {
+  background-color: #383838 !important;
+}
+
+/*
+#navigator-toolbox {
+  border-bottom: 1px solid #c0c0c0 !important;
+}
+*/
+
+/* Rectangular / classic system look */
+/* ===== Compact + System-style Tabs ===== */
+
+#firefox-view-button {
+  visibility: collapse !important;
+}
+
+/* Rectangular / classic system look */
+
+.tabbrowser-tab {
+  border-radius: 0px !important;
+  border-top-left-radius: 8px !important;
+  border-top-right-radius: 8px !important;
+  padding: 0 !important;
+  max-height: var(--tab-min-height) !important;
+  background-color: transparent !important;
+}
+
+.tabbrowser-tab:first-child {
+  margin-left: 10px !important;
+}
+
+.tab-content {
+  margin-top: 2px !important;
+  padding: 6px 10px !important;          /* Tight but readable */
+}
+
+/* Better distinction for inactive tabs */
+.tabbrowser-tab:not([selected]) .tab-background {
+  background-color: var(--lwt-accent-color, #e0e0e0) !important;
+  background: linear-gradient(to bottom, #dfddcc, #dcdad0 80%, #d1d0c7 100%);
+  /*border: 1px solid var(--lwt-tab-line-color, #ccc) !important;*/
+  border: 1px solid #c0c0c0 !important;
+  margin-bottom: 0px !important;
+}
+
+/* Selected tab */
+.tabbrowser-tab[selected] .tab-background {
+  /*background-color: transparent !important;*/
+  /*background-color: var(--lwt-tab-text, #f0f0f0) !important;*/
+  background: linear-gradient(to bottom, #fff7f7, #ece9d8);
+  border: 1px solid #b0b0b0 !important;
+  /*border-top: 2px solid var(--tab-line-color, #0060df) !important; */
+  border-bottom: none !important;
+  margin-left: -2px !important;
+  margin-right: -1px !important;
+}
+
+/* Minor spacing cleanup */
+#tabbrowser-tabs,
+#tabbrowser-tabs > .tabbrowser-arrowscrollbox {
+--tab-min-height: 25px !important;
+/*min-height: 30px !important;*/
+}
+
+/* 3. REMOVE FLOATING "PILL" STYLE (Connect tabs to bottom) */
+.tab-background {
+  margin: 0 1px 0 0 !important;
+  border-radius: 4px 4px 0px 0px !important; /* Removes round floating look */
+  margin-block: 0px !important;               /* Removes top/bottom gaps */
+  margin-inline: 0px !important;              /* Removes side gaps */
+  margin-top: 2px !important;
+}
+
+#TabsToolbar {
+  z-index: 2 !important;
+  padding-top: 4px !important;
+  order: 1 !important;
+  margin-left: -4px !important;
+  box-shadow: 0 -1px #c0c0c0 inset !important;
+  margin-bottom: 1px !important;
+  margin-top: -2px !important;
+  background-image: url("images/tabstoolbar.png") !important;
+  background-size: 100% 100% !important;
+  /*background: linear-gradient(
+    to bottom,
+    #cdcabb 0%,
+    #d6d3c6 20%,
+    #dedbce 40%,
+    #e7e3d6 60%,
+    #efe7de 80%,
+    #cdcabb 100%
+  ) !important;*/
+}
+
+/* ============================================= */
+/* Retro Back / Forward buttons                  */
+/* ============================================= */
+
+/* Kill default hover/active background on ALL toolbar button icons */
+toolbarbutton:hover,
+toolbarbutton:active,
+toolbarbutton:hover .toolbarbutton-badge-stack,
+toolbarbutton:active .toolbarbutton-badge-stack,
+toolbarbutton:hover > .toolbarbutton-icon,
+toolbarbutton[open] > .toolbarbutton-icon {
+  background-color: unset !important;
+  background-image: unset !important;
+  box-shadow: unset !important;
+  outline: unset !important;
+  filter: unset !important;
+  fill: unset !important;
+}
+
+toolbarbutton {
+  border: 1px solid transparent !important;
+}
+
+#PersonalToolbar toolbarbutton:hover {
+  background-color: unset !important;
+  background-image: unset !important;
+  fill: unset !important;
+  filter: unset !important;
+  background-image: linear-gradient(to bottom, rgba(0,0,0, 0.0), rgba(0,0,0, 0.1)) !important;
+  border: 1px solid #b0b0b0 !important;
+  box-shadow: 1px 1px rgba(255,255,255, 0.8) inset, 1px 1px 2px rgba(0,0,0,0.4) !important;
+  border-radius: 3px !important;
+}
+
+
+/* Base button reset — remove default padding, borders, and backgrounds
+   so only our custom images and effects show */
+#back-button,
+#forward-button,
+#reload-button,
+#stop-button {
+  padding: 0 !important;
+  min-height: 24px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Enabled state — show the normal (active) PNG icons
+   background-image is used so we can still apply filter effects later
+   list-style-image is cleared to prevent the default SVG icons from appearing */
+
+#reload-button {
+  background-image: url("images/reload.png") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  list-style-image: none !important;
+}
+#stop-button {
+  background-image: url("images/stop.png") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  list-style-image: none !important;
+}
+
+#home-button {
+  background-image: url("images/home.png") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  list-style-image: none !important;
+}
+#history-panelmenu {
+  background-image: url("images/history.png") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  list-style-image: none !important;
+}
+
+#bookmarks-menu-button {
+  background-image: url("images/bookmarks.png") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  list-style-image: none !important;
+}
+/*
+#downloads-button {
+  background-image: url("images/downloads.png") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  list-style-image: none !important;
+}
+
+#downloads-button .toolbarbutton-badge-stack {
+  background-image: none !important;
+  color: transparent !important
+}
+*/
+#back-button {
+  background-image: url("images/back.png") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  list-style-image: none !important;
+  min-width: 37px !important;
+}
+#forward-button {
+  background-image: url("images/forward.png") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  list-style-image: none !important;
+  min-width: 30px !important;
+  margin-left: -1px !important;   /* snug the two buttons together */
+}
+
+/* Disabled state — swap in the greyed-out inactive icons
+   opacity: 1 overrides Firefox’s default fade so the inactive PNG looks correct */
+#back-button[disabled] {
+  background-image: url("images/back_inactive.png") !important;
+  list-style-image: none !important;
+  opacity: 1 !important;
+}
+#forward-button[disabled] {
+  background-image: url("images/forward_inactive.png") !important;
+  list-style-image: none !important;
+  opacity: 1 !important;
+}
+
+/* Retro brightness effect for ALL toolbar buttons */
+toolbar#nav-bar toolbarbutton:hover {
+  filter: brightness(1.2) !important;
+}
+toolbar#nav-bar toolbarbutton:active {
+  filter: brightness(0.85) !important;
+}
+
+

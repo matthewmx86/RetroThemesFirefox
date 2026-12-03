@@ -1,0 +1,165 @@
+#browser {
+  margin-bottom: 23px !important;
+  border-bottom: 1px solid #a0a0a0 !important;
+  box-shadow: 0px 1px 3px #505050 !important;
+}
+
+#statuspanel-inner {
+	height: 18px !important;
+}
+
+html[inFullscreen="true"] #browser-bottombox {
+	display:none !important;
+}
+
+#statuspanel-inner {
+  display: flex !important;
+  align-items: center !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+#statuspanel,
+#statuspanel[inactive="true"],
+#statuspanel[hidden="true"] {
+  margin-left: 0 !important;
+  margin-right: 0px !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: fixed !important;
+  bottom: 0px !important;
+  max-height: 23px !important;
+  padding: 1px 6px !important;
+  align-items: center !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+  min-width: 100% !important;
+}
+
+#statuspanel-label {
+  display: block !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+#statuspanel-label[value=""]::before,
+#statuspanel-label:not([value])::before,
+#statuspanel[inactive="true"] #statuspanel-label::before {
+  content: "Mozilla Firefox" !important;
+}
+
+#statuspanel::after {
+  content: "" !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  background-image: url("images/resize.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: bottom  !important;
+  width: 18px !important;
+  border-left: 1px solid #c0c0c0 !important;
+  box-shadow: 1px 0px #f0f0f0 inset !important;
+  height: 20px !important;
+  line-height: 20px !important;
+  margin-right: -7px !important;
+}
+
+#statuspanel::after {
+  content: "" !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  background-image: url("images/resize.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 0 !important;
+  width: 40px !important;
+  height: 20px !important;
+  line-height: 20px !important;
+  margin-right: -6px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#navigator-toolbox,
+#nav-bar,
+#nav-bar-customization-target,
+#urlbar-container,
+#urlbar,
+.urlbar-input-container {
+  transform: none !important;
+  filter: none !important;
+  perspective: none !important;
+  will-change: auto !important;
+  contain: none !important;
+}
+
+/* Move the trust icon to the real bottom-right of the window */
+#urlbar #trust-icon-container,
+#urlbar #trust-icon {
+  position: fixed !important;
+  bottom: 2px !important;
+  right: 19px !important;
+  z-index: 9999 !important;
+  margin: 0 !important;
+  pointer-events: auto !important;
+}
+
+/* Optional: keep the container from adding extra size/offset */
+#trust-icon-container {
+  width: fit-content !important;
+  height: 18px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Base / secure / normal */
+#trust-icon-container.secure #trust-icon,
+#trust-icon-container:not(.insecure):not(.warning):not(.inactive) #trust-icon {
+  list-style-image: url("images/padlock_modern2.png") !important;
+  background-image: none !important;
+}
+
+/* Flash animation for insecure / warning states */
+@keyframes flash-trust {
+  0%, 65% { opacity: 1; }
+  66%, 100%      { opacity: 0.15; }
+}
+
+/* Apply flash to all non-secure states */
+#trust-icon-container.insecure #trust-icon,
+#trust-icon-container.warning #trust-icon,
+#trust-icon-container.mixedActiveBlocked #trust-icon,
+#trust-icon-container.inactive #trust-icon,
+#trust-icon-container.breached #trust-icon {
+  animation: flash-trust 2.0s ease-in-out infinite !important;
+}
+
+/* Your existing icon overrides (keep these) */
+#trust-icon-container.insecure #trust-icon {
+  list-style-image: url("images/padlock_modern2_mpl.png") !important;
+}
+
+#trust-icon-container.warning #trust-icon,
+#trust-icon-container.mixedActiveBlocked #trust-icon {
+  list-style-image: url("images/padlock_modern2_mpl.png") !important;
+}
+
+#trust-icon-container.inactive #trust-icon,
+#trust-icon-container.breached #trust-icon {
+  list-style-image: url("images/padlock_modern2_mpl.png") !important;
+}
+
+/* Make sure the custom image fills the icon cleanly */
+#trust-icon {
+  -moz-context-properties: none !important;
+  fill: none !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+#trust-label {
+margin-right: 25px !important;
+width:fit-content !important;
+  /*  visibility: collapse !important;*/
+}
