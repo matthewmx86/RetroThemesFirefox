@@ -28,23 +28,10 @@
     }
 
     ytmusic-nav-bar {
-        background: linear-gradient(
-            to bottom,
-            #dde7f4 0%,
-            #d9e5f4 7%,
-            #d2dff0 18%,
-            #c7d7ec 29%,
-            #bacce6 43%,
-            #9ab6db 54%,
-            #82a6d4 57%,
-            #93b2db 64%,
-            #adc3e4 79%,
-            #bed1ea 89%,
-            #cad9ee 100%
-        ) !important;
+        background: linear-gradient(to bottom, #F1EFE2, #dbd8c3) !important;
         max-height: 48px !important;
-        border-bottom: 2px solid #002a68 !important;
-        box-shadow: 0 1px #658bca, 0 -1px #658bca inset !important;
+        border-bottom: 1px solid #002a68 !important;
+        box-shadow: 0 1px #658bca !important;
     }
 
     #nav-bar-divider {
@@ -152,38 +139,24 @@
     ytmusic-player-bar,
     #player-bar-background,
     ytmusic-miniplayer {
-        background: linear-gradient(180deg, #f3f8ff, #c6d7f2 50%, #a3c2ea 55%, #5d84b4) !important;
-        border-top: 1px solid #fff !important;
-        border-bottom: 1px solid #808080 !important;
-        box-shadow: inset 0 1px 0 #fff, 0 -1px 0 #808080 !important;
-        color: #000 !important;
+        background: linear-gradient(180deg, 
+            #f3f8ff, #c6d7f2 50%,
+            #a3c2ea 55%, #5d84b4) !important;
     }
 
     ytmusic-player-bar * {
-        color: #000 !important;
+        color:  #000 !important;
     }
 
     .middle-controls {
         display: flex !important;
         justify-content: space-between !important;
-        margin: 10px 100px 6px 100px !important;
+        margin: 6px 30px 2px 30px !important;
         padding: 4px 2px 4px 8px !important;
-        border-radius: 3px !important;
-        background: linear-gradient(
-            to bottom,
-            #ffffff 0%,
-            #f7faff 8%,
-            #f0f5fc 18%,
-            #e8eff9 30%,
-            #e1eaf6 45%,
-            #d9e3f4 55%,
-            #dde6f6 65%,
-            #e4ebf8 78%,
-            #eef3fb 90%,
-            #f5f8fd 100%
-        ) !important;
-        border: 1px solid #fff !important;
-        box-shadow: -1px -1px #5384c1 inset, 1px 1px #5384c1 inset !important;
+        background-color: rgba(255,255,255, 0.3) !important;
+        border: 1px solid rgba(255,255,255, 0.1) !important;
+        border-radius: 5px !important;
+        box-shadow: -1px -1px #5384f12e inset, 1px 1px #5385c19e inset !important;
     }
 
     .middle-controls .thumbnail-image-wrapper.ytmusic-player-bar {
@@ -212,18 +185,18 @@
     ytmusic-player-bar .byline,
     .content-info-wrapper {
         color: #000 !important;
-        font-size: 14px !important;
-        text-shadow: none !important;
+        font-size: 12px !important;
+        text-shadow: 1px 1px 2px #ebf2fc !important;
         font-weight: bold !important;
     }
 
     .time-info.ytmusic-player-bar {
         margin-left: 30px !important;
-        margin-top: 3px !important;
-        text-shadow: 1px 1px #fff, -1px -1px #a0a0a0 !important;
+        margin-top: 6px !important;
+        text-shadow: 1px 1px  3px #000, -1px -1px 2px #000 !important;
         font-weight: bold !important;
-        color: #1b3b66 !important;
-        font-size: 12pt !important;
+        color: #fff !important;
+        font-size: 11pt !important;
     }
 
     .volume-slider.ytmusic-player-bar {
@@ -236,40 +209,90 @@
        5. Seek / Progress Bar
        ========================================================================== */
     tp-yt-paper-slider,
-    .slider,
     ytmusic-player-bar #progress-bar {
         --paper-slider-knob-color: #003c74 !important;
-        --paper-slider-active-color: green !important;
-        --paper-slider-secondary-color: rgba(0, 128, 0, 0.35) !important;
+        --paper-slider-active-color: rgba(0, 128, 0, 0.6) !important;
+        --paper-slider-secondary-color: rgba(0, 128, 0, 0.0) !important;
     }
-
+    
+    #sliderContainer.tp-yt-paper-slider {
+        height: 24px !important;
+    }
+    
+    #progress-bar #sliderContainer.tp-yt-paper-slider {
+        background: linear-gradient(
+            to bottom,
+            #2d64b2 0px,
+            #6a98dc 1px,
+            #e2e4e7 2px,
+            #b5cbe8 3px,
+            #5282c2 4px,
+            #93b6e3 5px,
+            #f3f9ff 10px,
+            /*#bdd2eb 16px,
+            #f3f9ff 16px,*/
+            rgba(255, 255, 255, 1) 50%,
+            rgba(255, 255, 255, 0) 100%
+      ) !important;
+    }
+        
     tp-yt-paper-slider .slider-knob-inner {
-        background: linear-gradient(180deg, #fff, #d4d0c8) !important;
+        /*background: linear-gradient(180deg, #fff, #d4d0c8) !important;*/
         border: 1px solid #003c74 !important;
+        background: linear-gradient(
+            to bottom,
+            #dde7f4 0%,
+            #fff 7%,
+            #dae8fa 18%,
+            #c7d7ec 29%,
+            #bacce6 43%,
+            #9ab6db 54%,
+            #82a6d4 57%,
+            #93b2db 64%,
+            #adc3e4 79%,
+            #bed1ea 89%,
+            #cad9ee 100%
+        ) !important;
         box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3) !important;
     }
 
-    .slider-knob-inner.tp-yt-paper-slider {
-        height: 20px !important;
-        min-height: 20px !important;
-        min-width: 20px !important;
-        width: 20px !important;
-        margin-top: 6px !important;
+    #progress-bar .slider-knob-inner.tp-yt-paper-slider,
+    #progress-bar .slider-knob-inner.tp-yt-paper-slider:hover {
+        height: 10px !important;
+        width: 28px !important;
+        margin-top:3px !important;
+        border-radius: 8px !important;
+    }
+    
+    #progress-bar .tp-yt-paper-progress {
+        height: 8px !important;
+        margin-top: -5px !important;
+    }
+    
+    #volume-slider {
+        margin-top: -4px !important;
+    }
+    
+    #volume-slider .tp-yt-paper-progress {
+        height: 2px !important;
+        box-shadow: -1px -1px #153c73, 1px 1px #cedff7 !important;
+    }
+    
+    #volume-slider .slider-knob-inner.tp-yt-paper-slider,
+    #volume-slider .slider-knob-inner.tp-yt-paper-slider:hover {
+        height: 22px !important;
+        width: 22px !important;
+        margin-top:4px !important;
+        border-radius: 100% !important;
     }
 
-    #progressContainer.tp-yt-paper-progress {
-        background: linear-gradient(180deg, #fff, #d4d0c8) !important;
-        min-height: 5px !important;
-        height: 5px !important;
-    }
+    #hover-time-info {
+        background-color: rgba(255,253,117, 0.8) !important;
+        box-shadow: 1px 1px 3px #202020 !important;
+        border-radius: 0 !important;
 
-    .indeterminate.tp-yt-paper-progress::after,
-    #primaryProgress.tp-yt-paper-progress,
-    #secondaryProgress.tp-yt-paper-progress {
-        margin-top: -1px !important;
-        min-height: 5px !important;
-        height: 5px !important;
     }
+    
 
     /* ==========================================================================
        6. Playback & Control Buttons (Raised & Pressed 3D States)
@@ -308,25 +331,22 @@
     .previous-button > button:nth-child(1),
     .yt-icon-button[aria-label="Play"] {
         background: linear-gradient(
-            to bottom,
-            #ffffff 0%,
-            #f7faff 8%,
-            #f0f5fc 18%,
-            #e8eff9 30%,
-            #e1eaf6 45%,
-            #d9e3f4 55%,
-            #dde6f6 65%,
-            #e4ebf8 78%,
-            #eef3fb 90%,
-            #f5f8fd 100%
-        ) !important;
+            145deg, #fff, #c0c0c0) !important;
         border-radius: 100% !important;
         box-shadow: 1px 1px 3px #fff inset, 1px 1px 2px #505050 !important;
         border: 1px solid #202020 !important;
     }
+    
+    .toggle-player-page-button {
+        box-shadow: -1px -1px 3px #fff inset, -1px -1px 2px #505050 !important;
+    }
 
     /* Pressed / active toggle state */
     .spinner-container,
+    .next-button > button:nth-child(1):active,
+    .next-button > button:nth-child(1):active:hover,    
+    .previous-button > button:nth-child(1):active,
+    .previous-button > button:nth-child(1):active:hover,
     .toggle-player-page-button[label="Close player page"],
     .toggle-player-page-button[label="Close player page"]:hover,
     .toggle-player-page-button[label="Close player page"]:active:hover,
@@ -339,7 +359,11 @@
         border-radius: 100% !important;
         color: #000 !important;
     }
-
+    
+    ytmusic-player-bar .right-controls-buttons button * {
+        color: #0c2f5f !important;
+    }
+    
     /* ==========================================================================
        7. Left Sidebar / Guide
        ========================================================================== */
@@ -781,8 +805,8 @@
     }
 
     .side-panel.ytmusic-player-page {
-        border-left: 1px solid #96b2dc !important;
-        box-shadow: 0 1px #415e87 inset !important;
+        border-left: 1px solid #96b2dcc3 !important;
+        box-shadow: 0px 1px #415e87 inset !important;
         padding-left: 10px !important;
         padding-right: 10px !important;
         padding-top: 10px !important;
@@ -814,5 +838,5 @@
         backdrop-filter: blur(25px) !important;
         font-weight: bold !important;
     }
-
+    
 }
