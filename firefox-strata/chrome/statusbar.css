@@ -8,10 +8,6 @@
 	height: 18px !important;
 }
 
-html[inFullscreen="true"] #browser-bottombox {
-	display:none !important;
-}
-
 #statuspanel-inner {
   display: flex !important;
   align-items: center !important;
@@ -163,3 +159,54 @@ margin-right: 25px !important;
 width:fit-content !important;
   /*  visibility: collapse !important;*/
 }
+
+html[inFullscreen="true"] #statuspanel,
+html[inFullscreen="true"] #statuspanel-inner,
+html[inFullscreen="true"] #trust-icon-container,
+html[inFullscreen="true"] #trust-icon {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+html[inDOMFullscreen="true"] #statuspanel,
+html[inDOMFullscreen="true"] #statuspanel-inner,
+html[inDOMFullscreen="true"] #trust-icon-container,
+html[inDOMFullscreen="true"] #trust-icon,
+#main-window[inDOMFullscreen="true"] #statuspanel,
+#main-window[inDOMFullscreen="true"] #statuspanel-inner,
+#main-window[inDOMFullscreen="true"] #trust-icon-container,
+#main-window[inDOMFullscreen="true"] #trust-icon {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+html[inFullscreen="true"] #statuspanel,
+html[inFullscreen="true"] #statuspanel-inner,
+html[inFullscreen="true"] #trust-icon-container,
+html[inFullscreen="true"] #trust-icon {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+html[inDOMFullscreen="true"] #statuspanel,
+html[inDOMFullscreen="true"] #statuspanel-inner,
+html[inDOMFullscreen="true"] #trust-icon-container,
+html[inDOMFullscreen="true"] #trust-icon,
+#main-window[inDOMFullscreen="true"] #statuspanel,
+#main-window[inDOMFullscreen="true"] #statuspanel-inner,
+#main-window[inDOMFullscreen="true"] #trust-icon-container,
+#main-window[inDOMFullscreen="true"] #trust-icon {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+html[inFullscreen="true"] #browser,
+#main-window[inDOMFullscreen="true"] #browser,
+html[inDOMFullscreen="true"] #browser {
+  margin-bottom: 0px !important;
+  border-bottom: 0px !important;
+  box-shadow: none !important; }
