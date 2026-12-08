@@ -3,20 +3,49 @@
 /* ============================================= */
 /* Firefox userChrome.css - Clean White URL Bar */
 /* ============================================= */
-
-
 :root {
   --urlbar-height: 24px !important;
   --urlbar-toolbar-height: 26px !important;
   --urlbar-container-height: 24px !important;
   --urlbar-padding-block: 1px !important;
-  --tab-min-height: 15px !important;     /* Compact height - increase if too tight */
-  --tab-min-width: 80px !important;      /* Minimum tab width */
+  --tab-min-height: 15px !important;    
+  --tab-min-width: 80px !important;  
 }
 
-/* ============================================= */
-/* XP tolbar gradient */
-/* ============================================= */
+body, toolbar, .chromeclass-extrachrome {
+  background-color: #ece9d8 !important;
+}
+
+body, .navigator-toolbox, toolbar, .tab-content, .urlbar, .menu,
+.menupopup-arrowscrollbox {
+  color: #000 !important;
+}
+
+.urlbarView-background, .menupopup-arrowscrollbox {
+  background-color: rgba(255,255,255, 0.94) !important;
+}
+
+/* Popup menus */
+.menupopup-arrowscrollbox {
+  border: 1px solid #909090 !important;
+  box-shadow: 0 0 3px #202020 !important;
+}
+
+menu[_moz-menuactive="true"]:not([disabled="true"]),
+menuitem[_moz-menuactive="true"]:not([disabled="true"]),
+menu:hover:not([disabled="true"]),
+menuitem:hover:not([disabled="true"]) {
+  background-color: #316ac5 !important;
+  color: #ffffff !important;
+}
+
+/* Inner labels, shortcut keys, and icons inside active/hovered menus & submenus */
+:is(menu, menuitem)[_moz-menuactive="true"]:not([disabled="true"]) > :is(.menu-text, .menu-accel, .menu-iconic-left, .menu-iconic-text, label, image),
+:is(menu, menuitem):hover:not([disabled="true"]) > :is(.menu-text, .menu-accel, .menu-iconic-left, .menu-iconic-text, label, image) {
+  color: #ffffff !important;
+  fill: currentColor !important;
+}
+
 #toolbar-menubar,
 #titlebar,
 #nav-bar,
@@ -29,7 +58,6 @@
   font-size: unset !important;
 }
 
-/* Remove rounded corners globally */
 * {
   border-radius: 0px !important;
   --tab-border-radius: 0px !important;
@@ -38,27 +66,15 @@
   --urlbar-border-radius: 0px !important;
 }
 
-
-/* Specific fixes */
 .tab-background, #urlbar, #urlbar-background, #searchbar, .searchbar-textbox,
 menupopup, popup {
   border-radius: 0px !important;
 }
 
-
-/* ============================================= */
-/* Hide application menu */
-/* ============================================= */
-
 #PanelUI-menu-button {
   visibility: collapse !important;
 }
 
-/* ============================================= */
-/* URL Bar - Persistent White Input Style */
-/* ============================================= */
-
-/* Tighten the containers that add the extra vertical padding */
 #urlbar-container,
 #urlbar-input-container,
 .urlbar-input-container {
@@ -67,9 +83,8 @@ menupopup, popup {
 }
 
 #urlbar-background {
-background-color: #ffffff !important;
+  background-color: #ffffff !important;
 }
-
 
 #urlbar .urlbar-input-container {
   background-color: #ffffff !important;
@@ -81,6 +96,14 @@ background-color: #ffffff !important;
   box-shadow: none !important;
 }
 
+.urlbarView-background {
+  margin-left: -1px !important;
+  margin-right: -1px !important;
+  border: 1px solid #c0c0c0 !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(6px) !important;
+}
+
 #searchbar-new .urlbar-input-container {
   background-color: #ffffff !important;
   border: 1px solid #c0c0c0 !important;
@@ -90,19 +113,12 @@ background-color: #ffffff !important;
   margin-left: -2px !important;
 }
 
-/* 
-#urlbar:not([focused]) #urlbar-background,
-#urlbar-background, .urlbar-background,
-#urlbar[breakout] #urlbar-background {
-
-}*/
-
 /* Focused state */
 #urlbar[focused] #urlbar-background,
 #urlbar:focus-within #urlbar-background {
-background-color: #ffffff !important;
-border: 1px solid #4169E1 !important;
-box-shadow: none !important;
+  background-color: #ffffff !important;
+  border: 1px solid #4169E1 !important;
+  box-shadow: none !important;
 }
 
 #urlbar[open] .urlbar-background,
@@ -111,6 +127,8 @@ box-shadow: none !important;
   left: 0px !important;
   right: 0px !important;
   box-shadow: none !important;
+  background: none !important;
+  background-color: #fff !important;
 }
 
 .urlbarView {
@@ -153,23 +171,6 @@ html#main-window body toolbox#navigator-toolbox toolbar#nav-bar.browser-toolbar 
   visibility: collapse !important;
 }
 
-/* Toolbar blending */
-/*
-#nav-bar,
-#urlbar,
-#urlbar-input-container,
-#searchbar,
-#TabsToolbar,
-toolbar#nav-bar,
-#titlebar,
-#PersonalToolbar,
-.browser-titlebar,
-.titlebar-color {
-  background-color: transparent !important;
-  background-image: none !important;
-}
-*/
-
 #nav-bar {
   padding: 2px 4px !important;
   border-top: 1px solid #c0c0c0 !important;
@@ -185,14 +186,9 @@ background-color: transparent !important;
 #PersonalToolbar {
   border-bottom: 1px solid #c0c0c0 !important;
   box-shadow: 0px 1px #f5f5f5 inset !important;
-  /*box-shadow: 0px -1px #d8d6c5 inset, 0px -2px #e4e1d1 inset, 0px -3px #e6e3d3 inset !important;*/
   padding-top: 1px !important;
   padding-bottom: 1px !important;
 }
-
-/* ============================================= */
-/* Dark Sidebar (Bookmarks, History, etc.)      */
-/* ============================================= */
 
 #sidebar-box,
 #sidebar,
@@ -201,17 +197,14 @@ background-color: transparent !important;
 #bookmarks-view,
 #history-panel,
 #sidebar-splitter {
-background-color: #303030 !important;   /* Really dark grey - adjust as needed */
-color: #e0e0e0 !important;
-/*background: linear-gradient(to right, #929292, #303030);*/
-border-left: 1px solid #b0b0b0 !important;
-border-top: 1px solid #e0e0e0 !important;
-padding: 1px !important;
-box-shadow: none !important;
-
+  background-color: #303030 !important;  
+  color: #e0e0e0 !important;
+  border-left: 1px solid #b0b0b0 !important;
+  border-top: 1px solid #e0e0e0 !important;
+  padding: 1px !important;
+  box-shadow: none !important;
 }
 
-/* Header area (if visible) */
 #sidebar-header {
 background-color: #e0e0e0 !important;
 color: #000 !important;
@@ -233,20 +226,9 @@ treechildren::-moz-tree-row(selected),
   background-color: #383838 !important;
 }
 
-/*
-#navigator-toolbox {
-  border-bottom: 1px solid #c0c0c0 !important;
-}
-*/
-
-/* Rectangular / classic system look */
-/* ===== Compact + System-style Tabs ===== */
-
 #firefox-view-button {
   visibility: collapse !important;
 }
-
-/* Rectangular / classic system look */
 
 .tabbrowser-tab {
   border-radius: 0px !important;
@@ -263,10 +245,9 @@ treechildren::-moz-tree-row(selected),
 
 .tab-content {
   margin-top: 2px !important;
-  padding: 6px 10px !important;          /* Tight but readable */
+  padding: 6px 10px !important;         
 }
 
-/* Better distinction for inactive tabs */
 .tabbrowser-tab:not([selected]) .tab-background {
   background-color: var(--lwt-accent-color, #e0e0e0) !important;
   background: linear-gradient(to bottom, #dfddcc, #dcdad0 80%, #d1d0c7 100%);
@@ -287,14 +268,11 @@ treechildren::-moz-tree-row(selected),
   margin-right: -1px !important;
 }
 
-/* Minor spacing cleanup */
 #tabbrowser-tabs,
 #tabbrowser-tabs > .tabbrowser-arrowscrollbox {
 --tab-min-height: 25px !important;
-/*min-height: 30px !important;*/
 }
 
-/* 3. REMOVE FLOATING "PILL" STYLE (Connect tabs to bottom) */
 .tab-background {
   margin: 0 1px 0 0 !important;
   border-radius: 4px 4px 0px 0px !important; /* Removes round floating look */
@@ -309,19 +287,14 @@ treechildren::-moz-tree-row(selected),
   order: 1 !important;
   margin-left: -4px !important;
   box-shadow: 0 -1px #c0c0c0 inset !important;
-  margin-bottom: 1px !important;
+  margin-bottom: 3px !important;
   margin-top: -2px !important;
   background-image: url("images/tabstoolbar.png") !important;
   background-size: 100% 100% !important;
-  /*background: linear-gradient(
-    to bottom,
-    #cdcabb 0%,
-    #d6d3c6 20%,
-    #dedbce 40%,
-    #e7e3d6 60%,
-    #efe7de 80%,
-    #cdcabb 100%
-  ) !important;*/
+}
+
+.browserContainer {
+  margin-top: -1px !important;
 }
 
 /* ============================================= */
@@ -455,7 +428,5 @@ toolbar#nav-bar toolbarbutton:hover {
   filter: brightness(1.2) !important;
 }
 toolbar#nav-bar toolbarbutton:active {
-  filter: brightness(0.85) !important;
+  filter: brightness(0.85) !important
 }
-
-
