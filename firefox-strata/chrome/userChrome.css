@@ -87,7 +87,7 @@ toolbar,
 /* Popup menus */
 .menupopup-arrowscrollbox {
   border: 1px solid var(--color-border-menu) !important;
-  box-shadow: 0 0 3px var(--color-shadow) !important;
+  box-shadow: 1px 1px 3px var(--color-shadow) !important;
 }
 
 menu[_moz-menuactive="true"]:not([disabled="true"]),
@@ -237,20 +237,15 @@ popup {
   border-image-slice: 1 19 1 1 !important;
 }
 
-#searchbar-new .urlbar-input-container {
-  margin-top: -2px !important;
-  margin-bottom: -2px !important;
-}
-
-#main-button {
+#main-button[title="Default search engine"] {
   margin-top: -6px !important;
-  margin-left: -3px !important;
+  margin-left: -4px !important;
   min-height: 28px !important;
   padding-right: 0px !important;
   border-right: 1px solid var(--color-border-light) !important;
 }
 
-#main-button .button-background {
+#main-button[title="Default search engine"] .button-background {
   background-color: transparent !important;
   background-image: linear-gradient(to bottom, var(--color-button-grad-start), var(--color-button-grad-end)) !important;
 }
