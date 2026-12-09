@@ -237,7 +237,7 @@ popup {
   border-image-slice: 1 19 1 1 !important;
 }
 
-#main-button[title="Default search engine"] {
+#main-button[title*="search engine"i] {
   margin-top: -6px !important;
   margin-left: -4px !important;
   min-height: 28px !important;
@@ -245,7 +245,7 @@ popup {
   border-right: 1px solid var(--color-border-light) !important;
 }
 
-#main-button[title="Default search engine"] .button-background {
+#main-button[title*="search engine"i] .button-background {
   background-color: transparent !important;
   background-image: linear-gradient(to bottom, var(--color-button-grad-start), var(--color-button-grad-end)) !important;
 }
